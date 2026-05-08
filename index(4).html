@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Easy Spanish</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    header h1 {
+      font-size: 42px;
+      color: #a85a7e;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 16px;
+      color: #666;
+    }
+    .tabs-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .tab-btn {
+      padding: 12px 25px;
+      border: none;
+      background: #f0f0f0;
+      color: #333;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    .tab-btn:hover {
+      background: #e0e0e0;
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      background: #a85a7e;
+      color: white;
+      border: 2px solid #a85a7e;
+    }
+    .tab-content {
+      display: none;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeIn 0.3s ease;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    h2 {
+      color: #a85a7e;
+      margin-bottom: 25px;
+      font-size: 28px;
+      border-bottom: 3px solid #a85a7e;
+      padding-bottom: 15px;
+    }
+    h3 {
+      color: #a85a7e;
+      margin-top: 25px;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+    p {
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+    ul {
+      list-style: none;
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+    ul li {
+      margin-bottom: 10px;
+      padding-left: 25px;
+      position: relative;
+      color: #555;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    ul li:before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #a85a7e;
+      font-weight: bold;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+    }
+    .card {
+      background: linear-gradient(135deg, #f5ddc0 0%, #fce4ec 100%);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h4 {
+      color: #a85a7e;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    .card ul {
+      margin: 0;
+      margin-left: 0;
+    }
+    .card ul li {
+      font-size: 14px;
+      padding-left: 20px;
+    }
+    .dialog-box {
+      background: #f9f5f0;
+      padding: 20px;
+      border-left: 4px solid #a85a7e;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    .dialog-box p {
+      margin: 8px 0;
+      font-size: 14px;
+      color: #555;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    table th {
+      background: #a85a7e;
+      color: white;
+      padding: 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+    table td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+    table tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    .main-intro {
+      background: linear-gradient(135deg, #a85a7e 0%, #c27a9e 100%);
+      color: white;
+      padding: 40px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .main-intro h2 {
+      color: white;
+      border: none;
+      padding: 0;
+    }
+    .main-intro p {
+      color: white;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: white;
+      font-size: 14px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌟 Easy Spanish</h1>
+      <p>Вивчай іспанську легко та цікаво разом з нами</p>
+    </header>
+
+    <div class="tabs-container">
+      <button class="tab-btn active" onclick="openTab('home')">Головна</button>
+      <button class="tab-btn" onclick="openTab('reading')">Читання</button>
+      <button class="tab-btn" onclick="openTab('dialogs')">Діалоги</button>
+      <button class="tab-btn" onclick="openTab('vocabulary')">Словник</button>
+      <button class="tab-btn" onclick="openTab('grammar')">Граматика</button>
+      <button class="tab-btn" onclick="openTab('resources')">Матеріали</button>
+    </div>
+
+    <div id="home" class="tab-content active">
+      <div class="main-intro">
+        <h2>Привіт!</h2>
+        <p>Ми допоможемо тобі легко та цікаво вивчити іспанську мову. Тут кожен знайде щось корисне для себе. На вас чекають основні фрази та слова, граматика, діалоги та тренувальні вправи.</p>
+      </div>
+      
+      <h2>Що ти знайдеш на сайті?</h2>
+      <div class="grid">
+        <div class="card">
+          <h4>📚 Правила читання</h4>
+          <p>Навчи основи вимови іспанської мови та зрозумій, як читаються букви та звукосполучення.</p>
+        </div>
+        <div class="card">
+          <h4>💬 Діалоги</h4>
+          <p>Практичні діалоги для повсякденних ситуацій: знайомство, ресторан, запит дороги та багато іншого.</p>
+        </div>
+        <div class="card">
+          <h4>📖 Словник</h4>
+          <p>Корисний словник з основними словами та виразами, організованими за темами.</p>
+        </div>
+        <div class="card">
+          <h4>🎓 Граматика</h4>
+          <p>Детальні поясненнями граматичних правил іспанської мови з прикладами.</p>
+        </div>
+        <div class="card">
+          <h4>🎬 Ресурси</h4>
+          <p>Рекомендовані книги, підручники та YouTube-канали для навчання.</p>
+        </div>
+        <div class="card">
+          <h4>🌐 Живе спілкування</h4>
+          <p>Поради для того, як вчити іспанську кожен день та спілкуватися з іноземцями.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="reading" class="tab-content">
+      <h2>Правила читання</h2>
+      <p>Іспанська мова надзвичайно логічна: майже кожна літера відповідає одному конкретному звуку, що дозволяє навчитися читати вже за перші 15 хвилин.</p>
+      
+      <h3>Голосні (a, e, i, o, u)</h3>
+      <p>Вони завжди вимовляються чітко, коротко і не змінюють свого звучання, навіть якщо вони ненаголошені. Наприклад, літера O ніколи не перетворюється на [а], а літера E завжди звучить як тверде [е].</p>
+      
+      <h3>Приголосні</h3>
+      <p>Щодо приголосних, важливо запам'ятати кілька особливостей:</p>
+      <ul>
+        <li><strong>H</strong> — завжди залишається німою і ніколи не вимовляється</li>
+        <li><strong>J</strong> — це завжди горловий звук [х]</li>
+        <li><strong>C та G</strong> — мають подвійну природу: вони звучать твердо як [к] та [г] перед голосними a, o, u, але стають м'якими перед e та i</li>
+        <li><strong>C перед e/i</strong> — читається як міжзубний [θ] (схоже на англійське "th") або звичайне [с]</li>
+        <li><strong>G перед e/i</strong> — перетворюється на звук [х]</li>
+      </ul>
+
+      <h3>Сполучення букв</h3>
+      <p>Специфічні іспанські сполучення літер також мають свої правила:</p>
+      <ul>
+        <li><strong>LL</strong> — читається як м'який звук [й]</li>
+        <li><strong>CH</strong> — дає звук [ч]</li>
+        <li><strong>Ñ</strong> — завжди звучить як [нь]</li>
+        <li><strong>QU</strong> — літера u в ньому не читається, група вимовляється як [к]</li>
+      </ul>
+
+      <h3>Наголоси</h3>
+      <p>Наголос підпорядковується двом основним законам:</p>
+      <ul>
+        <li>Якщо слово закінчується на голосну або на літери N чи S, наголошуйте передостанній склад</li>
+        <li>Якщо слово закінчується на будь-яку іншу приголосну, наголос автоматично падає на останній склад</li>
+        <li>Графічна позначка (accento) з'являється коли наголос не відповідає цим правилам</li>
+      </ul>
+    </div>
+
+    <div id="dialogs" class="tab-content">
+      <h2>Діалоги для практики</h2>
+
+      <div class="dialog-box">
+        <h3>1. Знайомство (Presentación)</h3>
+        <p>Тут ви бачите відмінювання дієслів та базові вітання.</p>
+        <p><strong>— ¡Hola! ¿Cómo estás?</strong> (Привіт! Як справи?)</p>
+        <p><strong>— Hola, estoy muy bien, ¿y tú?</strong> (Привіт, у мене все дуже добре, а у тебе?)</p>
+        <p><strong>— Bien, gracias. ¿Cómo te llamas?</strong> (Добре, дякую. Як тебе звати?)</p>
+        <p><strong>— Me llamo Juan. Soy de España. ¿De dónde eres tú?</strong> (Мене звати Хуан. Я з Іспанії. А звідки ти?)</p>
+        <p><strong>— Soy de Ucrania. Mucho gusto.</strong> (Я з України. Дуже приємно.)</p>
+        <p><strong>— El gusto es mío.</strong> (Мені теж.)</p>
+      </div>
+
+      <div class="dialog-box">
+        <h3>2. У ресторані (En el restaurante)</h3>
+        <p>Тут працюють артиклі та ввічливі форми замовлення.</p>
+        <p><strong>— ¡Buenas tardes! Una mesa para dos, por favor.</strong> (Доброго дня! Стіл на двох, будь ласка.)</p>
+        <p><strong>— Claro. Aquí tienen la carta.</strong> (Звісно. Ось вам меню.)</p>
+        <p><strong>— Gracias. Yo quiero un pollo con patatas y una ensalada.</strong> (Дякую. Я хочу курку з картоплею та салат.)</p>
+        <p><strong>— ¿Y para beber?</strong> (А пити що будете?)</p>
+        <p><strong>— Agua mineral fría, por favor.</strong> (Мінеральну воду холодну, будь ласка.)</p>
+        <p><strong>— Muy bien. ¿Algo más?</strong> (Дуже добре. Щось ще?)</p>
+        <p><strong>— No, nada más. La cuenta, por favor.</strong> (Ні, більше нічого. Рахунок, будь ласка.)</p>
+      </div>
+
+      <div class="dialog-box">
+        <h3>3. Пошук дороги (Buscando el camino)</h3>
+        <p>Демонстрація дієслова estar (місцезнаходження) та прийменників.</p>
+        <p><strong>— Perdón, ¿está la estación de tren cerca de aquí?</strong> (Вибачте, залізничний вокзал тут поруч?)</p>
+        <p><strong>— Sí, está muy cerca.</strong> (Так, він дуже близько.)</p>
+        <p><strong>— ¿Cómo puedo llegar?</strong> (Як я можу дістатися?)</p>
+        <p><strong>— Siga recto y gire a la derecha en la próxima calle.</strong> (Йдіть прямо і поверніть праворуч на наступній вулиці.)</p>
+        <p><strong>— ¿Hay un banco por allí?</strong> (Там є банк?)</p>
+        <p><strong>— No, no hay bancos, pero hay un supermercado grande.</strong> (Ні, банків немає, але є великий супермаркет.)</p>
+        <p><strong>— Muchas gracias por la ayuda.</strong> (Дуже дякую за допомогу.)</p>
+        <p><strong>— De nada. ¡Buen viaje!</strong> (Нема за що. Гарної подорожі!)</p>
+      </div>
+    </div>
+
+    <div id="vocabulary" class="tab-content">
+      <h2>Словник</h2>
+      <div class="grid">
+        <div class="card">
+          <h4>🥩 Мясо та риба</h4>
+          <ul>
+            <li>Pollo — Курка</li>
+            <li>Carne de vaca — Яловичина</li>
+            <li>Cerdo — Свинина</li>
+            <li>Jamón — Шинка</li>
+            <li>Pescado — Риба</li>
+            <li>Salmón — Лосось</li>
+            <li>Marisco — Морепродукти</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>🥛 Молочні продукти</h4>
+          <ul>
+            <li>Leche — Молоко</li>
+            <li>Queso — Сир</li>
+            <li>Mantequilla — Вершкове масло</li>
+            <li>Yogur — Йогурт</li>
+            <li>Huevos — Яйця</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>🥕 Овочі та фрукти</h4>
+          <ul>
+            <li>Patata / Papa — Картопля</li>
+            <li>Tomate — Помідор</li>
+            <li>Cebolla — Цибуля</li>
+            <li>Zanahoria — Морква</li>
+            <li>Manzana — Яблуко</li>
+            <li>Plátano — Банан</li>
+            <li>Naranja — Апельсин</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>☕ Напитки</h4>
+          <ul>
+            <li>Agua — Вода</li>
+            <li>Café — Кава</li>
+            <li>Leche — Молоко</li>
+            <li>Vino — Вино</li>
+            <li>Cerveza — Пиво</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>🎨 Кольори</h4>
+          <ul>
+            <li>Rojo — Червоний</li>
+            <li>Azul — Синій</li>
+            <li>Amarillo — Жовтий</li>
+            <li>Verde — Зелений</li>
+            <li>Negro — Чорний</li>
+            <li>Blanco — Білий</li>
+            <li>Rosa — Рожевий</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>💳 Покупки</h4>
+          <ul>
+            <li>¿Cuánto vale? — Скільки?</li>
+            <li>La lista — Список покупок</li>
+            <li>¿Dónde está...? — Де знаходиться?</li>
+            <li>Pagar — Платити</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="grammar" class="tab-content">
+      <h2>Граматика та особливості мови</h2>
+
+      <h3>1. Рід іменників</h3>
+      <p>В іспанській мові кожне слово має рід. Якщо ви помилитесь з родом, вас зрозуміють, але артиклі та прикметники теж зміняться.</p>
+      <ul>
+        <li><strong>Чоловічий рід (Masculino):</strong> Закінчуються на -o, -or, -aje, -ma. Приклади: El perro (пес), el ordenador (комп'ютер), el problema (проблема)</li>
+        <li><strong>Жіночий рід (Femenino):</strong> Закінчуються на -a, -ción, -dad, -tad. Приклади: La casa (будинок), la canción (пісня), la felicidad (щастя)</li>
+      </ul>
+
+      <h3>2. Артиклі</h3>
+      <table>
+        <tr>
+          <th>Тип</th>
+          <th>Чоловічий</th>
+          <th>Жіночий</th>
+          <th>Коли вживаємо</th>
+        </tr>
+        <tr>
+          <td><strong>Визначені</strong></td>
+          <td>El / Los</td>
+          <td>La / Las</td>
+          <td>Конкретна річ або вже згадували</td>
+        </tr>
+        <tr>
+          <td><strong>Невизначені</strong></td>
+          <td>Un / Unos</td>
+          <td>Una / Unas</td>
+          <td>Перша згадка або одна з багатьох</td>
+        </tr>
+      </table>
+      <p><strong>Приклад:</strong> Quiero un libro (Хочу якусь книгу). Quiero el libro rojo (Хочу саме ту червону).</p>
+
+      <h3>3. Дієслова</h3>
+      <p><strong>Три дієвідміни в теперішньому часі (Presente):</strong></p>
+      <ul>
+        <li><strong>-AR (Hablar — говорити):</strong> Yo habl-o, Tú habl-as, Él habl-a, Nosotros habl-amos, Vosotros habl-áis, Ellos habl-an</li>
+        <li><strong>-ER (Comer — їсти):</strong> -o, -es, -e, -emos, -éis, -en</li>
+        <li><strong>-IR (Vivir — жити):</strong> -o, -es, -e, -imos, -ís, -en</li>
+      </ul>
+
+      <h3>4. SER vs ESTAR</h3>
+      <ul>
+        <li><strong>SER (бути назавжди):</strong> Ідентифікація, національність, професія. Приклад: Soy profesor (Я вчитель)</li>
+        <li><strong>ESTAR (бути тимчасово):</strong> Настрій, здоров'я, місцезнаходження. Приклад: Estoy cansado (Я втомлений)</li>
+      </ul>
+
+      <h3>5. Порядок слів</h3>
+      <ul>
+        <li><strong>Заперечення:</strong> No завжди перед дієсловом. Yo no quiero (Я не хочу)</li>
+        <li><strong>Прикметники:</strong> Після іменника. La flor blanca (Квітка біла)</li>
+        <li><strong>Питання:</strong> На письмі ¿ на початку. ¿Tienes dinero? (Маєш гроші?)</li>
+      </ul>
+
+      <h3>6. Займенники</h3>
+      <p>В іспанській займенники Yo, Tú тощо зазвичай опускаються. Закінчення дієслова саме скаже, про кого йдеться. Замість "Yo vivo" кажуть просто "Vivo".</p>
+
+      <h3>7. Прийменник A перед людьми</h3>
+      <p>Якщо дія спрямована на конкретну людину чи тварину, ставиться прийменник A. Veo a Juan (Я бачу Хуана). Veo el coche (Я бачу машину — без A).</p>
+    </div>
+
+    <div id="resources" class="tab-content">
+      <h2>Корисні матеріали для навчання</h2>
+
+      <h3>Книги та підручники</h3>
+      <div class="grid">
+        <div class="card">
+          <h4>📚 Gramática de uso del español</h4>
+          <p>Edelsa. Легендарна серія від А до Я. Правило ліворуч, вправи праворуч. Найкраща для розуміння логіки мови.</p>
+        </div>
+        <div class="card">
+          <h4>📚 Uso de la gramática española</h4>
+          <p>Francisca Castro. Ідеально для тих, хто любить схеми та практику.</p>
+        </div>
+        <div class="card">
+          <h4>📚 Aula Internacional Plus</h4>
+          <p>Difusión. Найпопулярніший у мовних школах. Орієнтований на розмову та живі ситуації.</p>
+        </div>
+        <div class="card">
+          <h4>📚 Madrigal's Magic Key</h4>
+          <p>Вчить будувати речення через логічні асоціації. Чудовий вибір для англомовців.</p>
+        </div>
+      </div>
+
+      <h3>YouTube-канали</h3>
+      <div class="grid">
+        <div class="card">
+          <h4>📺 Easy Spanish</h4>
+          <p>Вуличні опитування в Іспанії та Латинській Америці. Реальна швидкість мовлення з субтитрами.</p>
+        </div>
+        <div class="card">
+          <h4>📺 Butterfly Spanish</h4>
+          <p>Харизматична Ана пояснює складну граматику та нюанси вимови просто.</p>
+        </div>
+        <div class="card">
+          <h4>📺 Spanish After Hours</h4>
+          <p>Канал для тих, хто вчить мову через контекст і цікаві історії.</p>
+        </div>
+        <div class="card">
+          <h4>📺 Español con Juan</h4>
+          <p>Для середнього рівня. Хуан розповідає через метод повторення.</p>
+        </div>
+        <div class="card">
+          <h4>📺 Dreaming Spanish</h4>
+          <p>Метод «зрозумілого входу». Є відео для повних початківців.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2024 Easy Spanish. Вивчай іспанську з задоволенням! 🌟</p>
+    </footer>
+  </div>
+
+  <script>
+    function openTab(tabName) {
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => content.classList.remove('active'));
+      
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
